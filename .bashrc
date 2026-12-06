@@ -24,3 +24,4 @@ if [ -d ~/.bashrc.d ]; then
 fi
 unset rc
 fastfetch
+export PATH=$PATH:/home/kankroid/.local/bin

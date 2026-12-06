@@ -1,0 +1,4 @@
+# Local backups left behind by install.sh and hand edits
+*.bak
+*.bak.*
+*~

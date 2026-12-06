@@ -13,9 +13,11 @@
    	 "hyprland/window"
     ],
     "modules-right": [
-        "mpd",
-        "pulseaudio",
-        "network",
+	"custom/cava",
+        // "pulseaudio",
+	"bluetooth",
+	"network",
+	"custom/nightmode",
         "battery",
         "battery#bat2",
         "clock",
@@ -32,8 +34,17 @@
              "urgent": "",
              "active": "",
              "default": ""
-         }
+         },
      },
+
+     "custom/workspaces": {
+    "exec": "~/.config/waybar/scripts/workspaces.py",
+    "interval": 1,
+    "return-type": "json",
+    "format": "{}",
+    "escape": false
+},
+
     "keyboard-state": {
         "numlock": true,
         "capslock": true,
@@ -149,15 +160,47 @@
         "power-saver": ""
       }
     },
-    "network": {
-        // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "{essid} ({signalStrength}%) ",
-        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
-        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-        "format-linked": "{ifname} (No IP) 󰊗",
-        "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+"network": {
+    "interface": "wlp6s0", // Change to your interface if needed, or leave blank for default
+    "format-wifi": " ",
+    "format-ethernet": "󰈀 ",
+    "format-disconnected": "󰖪 ",
+    "on-click": "/home/kankroid/.config/waybar/scripts/wifi-menu.sh",
+    "on-click-right": "/home/kankroid/.config/waybar/scripts/mac-changer.sh"
     },
+
+"bluetooth": {
+    "format": "󰂯",
+    "format-connected": "󰂱",
+    "format-disabled": "󰂲",
+    "on-click": "/home/kankroid/.local/bin/rofi-bluetooth",
+    "on-click-right": "blueman-manager"
+},
+"custom/cava": {
+  "exec": "$HOME/.config/waybar/scripts/cava.sh",
+  "return-type": "json",
+  "format": "{}",
+  "tooltip": true,
+  "on-click": "pavucontrol",
+  "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+},
+   "custom/nightmode": {
+    "exec": "/home/kankroid/.config/waybar/scripts/nightmode-status.sh",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "tooltip": true,
+    "menu": "on-click",
+    "menu-file": "/home/kankroid/.config/waybar/nightmode_menu.xml",
+    "menu-actions": {
+        "off": "/home/kankroid/.config/waybar/scripts/nightmode-set.sh off",
+        "mild": "/home/kankroid/.config/waybar/scripts/nightmode-set.sh 5500",
+        "warm": "/home/kankroid/.config/waybar/scripts/nightmode-set.sh 4500",
+        "warmer": "/home/kankroid/.config/waybar/scripts/nightmode-set.sh 3500",
+        "reading": "/home/kankroid/.config/waybar/scripts/nightmode-set.sh 2500"
+    }
+},
+
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
         "format": "{volume}% {icon} {format_source}",

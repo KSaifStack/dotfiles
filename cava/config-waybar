@@ -1,0 +1,20 @@
+[general]
+bars = 10
+framerate = 60
+sleep_timer = 0
+
+[input]
+method = pipewire
+source = alsa_output.pci-0000_03_00.1.hdmi-stereo-extra4.monitor
+
+[smoothing]
+integral = 40
+monstercat = 1
+gravity = 200
+noise_reduction = 33
+
+[output]
+method = raw
+raw_target = /dev/stdout
+data_format = ascii
+ascii_max_range = 7

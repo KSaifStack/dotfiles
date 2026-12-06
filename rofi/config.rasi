@@ -1,0 +1,129 @@
+configuration {
+    show-icons: true;
+    drun-display-format: "{name}"; 
+}
+
+* {
+    bg: rgba(10, 15, 30, 0.95);
+    bg-alt: rgba(26, 42, 74, 0.6);
+    fg: #c0caf5;
+    accent: #7aa2f7;
+    border-color: rgba(74, 122, 196, 0.4);
+
+    background-color: transparent;
+    text-color: @fg;
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+window {
+    background-color: @bg;
+    border: 1px;
+    border-color: @border-color;
+    border-radius: 12px;
+    width: 1200px;          
+    location: center;
+    padding: 40px 60px;     
+}
+
+mainbox {
+    children: [ "inputbar", "listview" ];
+    spacing: 35px;          
+}
+
+inputbar {
+    children: [ "prompt", "entry" ];
+    background-color: @bg-alt;
+    border-radius: 6px;
+    padding: 10px 16px;
+    spacing: 10px;
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Search Applications...";
+    text-color: @fg;
+}
+
+listview {
+    columns: 8;             
+    lines: 4;               /* Restores a target viewport of 4 rows deep */
+    fixed-height: false;    /* Allows the window to shrink if there are fewer than 4 rows */
+    cycle: true;
+    dynamic: true;
+    scrollbar: false;       
+    layout: vertical;
+    spacing: 30px;          
+}
+
+element {
+    orientation: vertical;  
+    padding: 15px 5px;     
+    border-radius: 8px;
+}
+
+element-icon {
+    size: 48px;             
+    horizontal-align: 0.5;  
+}
+
+element-text {
+    horizontal-align: 0.5;  
+    vertical-align: 0.5;
+}
+
+/* --- Selection / Hover Highlights --- */
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element alternate.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @bg-alt; 
+    text-color: @accent;       
+    border: 1px;
+    border-color: @border-color;
+}
+
+configuration {
+    icon-theme: "Adwaita";
+}
+
+element-icon {
+    size: 16px;
+}
+
+element {
+    padding: 4px 8px;
+}
+
+element.normal.active,
+element.alternate.active {
+    background-color: rgba(122, 162, 247, 0.15);
+    text-color: #7aa2f7;
+}
+
+element.selected.active {
+    background-color: #7aa2f7;
+    text-color: #0a0f1e;
+}
+
+configuration {
+    kb-cancel: "Escape";
+}
+
+* {
+    font: "JetBrainsMono Nerd Font 13";
+}
+
+element {
+    padding: 8px 10px;
+}

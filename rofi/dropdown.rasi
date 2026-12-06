@@ -1,0 +1,60 @@
+configuration {
+    show-icons: false;
+}
+
+* {
+    font: "Noto Sans 10";
+    bg: #1a1b26;                 /* Dark Tokyo Night background */
+    fg: #a9b8d4;                 /* Light blue-gray text from your bar */
+    accent: #7aa2f7;             /* Bright blue color matching your clock */
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 350px;
+    location: northeast;         /* Snaps it to the top right quadrant */
+    anchor: northeast;
+    x-offset: -10px;             /* Tweaks the horizontal gap from screen edge */
+    y-offset: 30px;              /* Pushes it right below your 20px Waybar panel */
+    
+    background-color: @bg;
+    border: 2px ;
+    border-color: @accent;
+    border-radius: 8px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    padding: 10px;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    background-color: rgba(74, 122, 196, 0.1);
+    border-radius: 4px;
+    padding: 6px;
+    margin: 0 0 10px 0;
+}
+
+prompt {
+    text-color: @accent;
+    font-weight: bold;
+    margin: 0 8px 0 0;
+}
+
+listview {
+    lines: 6;
+    columns: 1;                  /* Restricts it to a clean list, no grid layout */
+    fixed-height: false;
+}
+
+element {
+    padding: 6px;
+    border-radius: 4px;
+}
+
+element selected {
+    background-color: @accent;
+    text-color: #1a1b26;
+}
